@@ -97,10 +97,14 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
 
-    signingConfigs {
-        getByName("debug") {
-        }
-    }
+	signingConfigs {
+		getByName("debug") {
+			storeFile = file(System.getenv("HOME") + "/.android/debug.keystore")
+			storePassword = "android"
+			keyAlias = "androiddebugkey"
+			keyPassword = "android"
+		}
+	}
 
     buildTypes {
         getByName("debug") {
